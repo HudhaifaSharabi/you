@@ -40,4 +40,29 @@ body::-webkit-scrollbar {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.05);
   }
+
+  .footer-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .footer-wordmark-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.14);
+  }
+
+  .footer-wordmark-spotlight {
+    -webkit-mask-image: radial-gradient(
+      circle 280px at var(--mx, 50%) var(--my, 50%),
+      #000 0%,
+      rgba(0, 0, 0, 0.45) 45%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(
+      circle 280px at var(--mx, 50%) var(--my, 50%),
+      #000 0%,
+      rgba(0, 0, 0, 0.45) 45%,
+      transparent 78%
+    );
+  }
 }

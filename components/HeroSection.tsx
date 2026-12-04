@@ -141,34 +141,22 @@ function NetworkSunSphere({ canvasLayerRef }: { canvasLayerRef?: React.RefObject
 }
 import gsap from "gsap";
 import {
-  Download,
-  Globe2,
-  Signal,
-  Zap,
-  Users,
-  Clock,
-  CreditCard,
-  PackageOpen,
-  Network,
-  Repeat,
-  HeadphonesIcon,
-  Search,
-  Receipt,
-  Gift,
-  Star,
-  Globe,
-  ShoppingCart,
-  Antenna,
+  DownloadSimple,
+  GlobeHemisphereEast,
+  UsersThree,
+  MagnifyingGlass,
+  Broadcast,
   Gauge,
   Trophy,
   Wallet,
-  ShoppingBag,
-  ArrowRightLeft,
-  BadgePercent,
+  ShoppingBagOpen,
+  ArrowsLeftRight,
+  SealPercent,
   Headset,
-  Mouse,
-  ChevronDown,
-} from "lucide-react";
+  MouseSimple,
+  CaretDown,
+  CaretDoubleDown,
+} from "@phosphor-icons/react";
 
 interface HeroSectionProps {
   baseLayerRef: React.RefObject<any>;
@@ -242,7 +230,9 @@ export default function HeroSection({
       {/* Layer 1 (Deepest Background - z-0) */}
       <img
         ref={baseLayerRef}
-        src="/extended_background.png"
+        src="/extended_background.webp"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover z-0"
         alt="Hero Background"
       />
@@ -300,13 +290,13 @@ export default function HeroSection({
               href="#"
               className="flex items-center gap-1 hover:opacity-70 transition-opacity"
             >
-              الأعمال <ChevronDown className="w-4 h-4" />
+              الأعمال <CaretDown className="w-4 h-4" weight="bold" />
             </a>
             <a
               href="#"
               className="flex items-center gap-1 hover:opacity-70 transition-opacity"
             >
-              الخدمات <ChevronDown className="w-4 h-4" />
+              الخدمات <CaretDown className="w-4 h-4" weight="bold" />
             </a>
             <a href="#" className="hover:opacity-70 transition-opacity">
               باقات الإنترنت
@@ -325,18 +315,21 @@ export default function HeroSection({
           {/* Left Actions */}
           <div className="flex gap-6 items-center">
             <button className="flex items-center gap-1.5 text-[#111111] hover:opacity-70 transition-opacity text-sm font-bold">
-              <Globe2 className="w-5 h-5" />
+              <GlobeHemisphereEast className="w-5 h-5" weight="duotone" />
               <span className="font-sans mt-0.5">EN</span>
-              <ChevronDown className="w-4 h-4" />
+              <CaretDown className="w-3.5 h-3.5" weight="bold" />
             </button>
 
-            <button className="text-[#111111] hover:opacity-70 transition-opacity">
-              <Search className="w-5 h-5" strokeWidth={2.5} />
+            <button
+              aria-label="بحث"
+              className="text-[#111111] hover:opacity-70 transition-opacity"
+            >
+              <MagnifyingGlass className="w-5 h-5" weight="bold" />
             </button>
 
             <button className="bg-[#111111] text-[#FFFFFF] px-6 py-2.5 rounded-full font-bold flex items-center gap-2 hover:bg-[#333333] transition-colors shadow-lg text-sm">
               <span>تطبيق YOU</span>
-              <Download className="w-4 h-4" />
+              <DownloadSimple className="w-4 h-4" weight="bold" />
             </button>
           </div>
         </nav>
@@ -387,7 +380,7 @@ export default function HeroSection({
                   في كل اليمن
                 </div>
               </div>
-              <Antenna className="w-9 h-9 text-[#111111]" strokeWidth={1.5} />
+              <Broadcast className="w-9 h-9 text-[#111111]" weight="duotone" />
             </div>
 
             {/* Item 2 */}
@@ -398,7 +391,7 @@ export default function HeroSection({
                   إنترنت أسرع
                 </div>
               </div>
-              <Gauge className="w-9 h-9 text-[#111111]" strokeWidth={1.5} />
+              <Gauge className="w-9 h-9 text-[#111111]" weight="duotone" />
             </div>
 
             {/* Item 3 */}
@@ -407,7 +400,7 @@ export default function HeroSection({
                 <div className="font-black text-xl text-[#111111]">7M+</div>
                 <div className="font-bold text-sm text-[#111111]/90">مشترك</div>
               </div>
-              <Users className="w-9 h-9 text-[#111111]" strokeWidth={1.5} />
+              <UsersThree className="w-9 h-9 text-[#111111]" weight="duotone" />
             </div>
 
             {/* Item 4 */}
@@ -418,7 +411,7 @@ export default function HeroSection({
                   سنة من الثقة
                 </div>
               </div>
-              <Trophy className="w-9 h-9 text-[#111111]" strokeWidth={1.5} />
+              <Trophy className="w-9 h-9 text-[#111111]" weight="duotone" />
             </div>
           </div>
         </div>
@@ -432,7 +425,7 @@ export default function HeroSection({
           <div className="bg-[#DBCB9E]/90 backdrop-blur-md rounded-3xl md:rounded-[2rem] px-4 md:px-8 py-5 flex items-stretch shadow-2xl justify-between w-[95%] max-w-5xl border border-white/20">
             {/* Item 1: Recharge */}
             <button className="flex-1 flex flex-col items-center gap-3 group px-2 hover:opacity-70 transition-opacity">
-              <Wallet className="w-7 h-7 text-[#111111]" strokeWidth={1.5} />
+              <Wallet className="w-7 h-7 text-[#111111]" weight="duotone" />
               <span className="text-[#111111] text-xs md:text-sm font-bold whitespace-nowrap">
                 شحن الرصيد
               </span>
@@ -443,9 +436,9 @@ export default function HeroSection({
 
             {/* Item 2: Buy Package */}
             <button className="flex-1 flex flex-col items-center gap-3 group px-2 hover:opacity-70 transition-opacity">
-              <ShoppingBag
+              <ShoppingBagOpen
                 className="w-7 h-7 text-[#111111]"
-                strokeWidth={1.5}
+                weight="duotone"
               />
               <span className="text-[#111111] text-xs md:text-sm font-bold whitespace-nowrap">
                 شراء باقة
@@ -457,7 +450,7 @@ export default function HeroSection({
 
             {/* Item 3: Network Coverage */}
             <button className="flex-1 flex flex-col items-center gap-3 group px-2 hover:opacity-70 transition-opacity">
-              <Antenna className="w-7 h-7 text-[#111111]" strokeWidth={1.5} />
+              <Broadcast className="w-7 h-7 text-[#111111]" weight="duotone" />
               <span className="text-[#111111] text-xs md:text-sm font-bold whitespace-nowrap">
                 تغطية الشبكة
               </span>
@@ -468,9 +461,9 @@ export default function HeroSection({
 
             {/* Item 4: Transfer Balance */}
             <button className="flex-1 flex flex-col items-center gap-3 group px-2 hover:opacity-70 transition-opacity">
-              <ArrowRightLeft
+              <ArrowsLeftRight
                 className="w-7 h-7 text-[#111111]"
-                strokeWidth={1.5}
+                weight="duotone"
               />
               <span className="text-[#111111] text-xs md:text-sm font-bold whitespace-nowrap">
                 تحويل الرصيد
@@ -482,9 +475,9 @@ export default function HeroSection({
 
             {/* Item 5: Current Offers */}
             <button className="flex-1 flex flex-col items-center gap-3 group px-2 hover:opacity-70 transition-opacity">
-              <BadgePercent
+              <SealPercent
                 className="w-7 h-7 text-[#111111]"
-                strokeWidth={1.5}
+                weight="duotone"
               />
               <span className="text-[#111111] text-xs md:text-sm font-bold whitespace-nowrap">
                 العروض الحالية
@@ -496,7 +489,7 @@ export default function HeroSection({
 
             {/* Item 6: Tech Support */}
             <button className="flex-1 flex flex-col items-center gap-3 group px-2 hover:opacity-70 transition-opacity">
-              <Headset className="w-7 h-7 text-[#111111]" strokeWidth={1.5} />
+              <Headset className="w-7 h-7 text-[#111111]" weight="duotone" />
               <span
                 className="text-[#111111] text-xs md:text-sm font-bold whitespace-nowrap"
                 dir="ltr"
@@ -508,11 +501,11 @@ export default function HeroSection({
 
           {/* Scroll Down Indicator */}
           <div className="flex items-center gap-3 text-[#FFFFFF]/80 hover:text-white cursor-pointer transition-colors mt-2">
-            <ChevronDown className="w-5 h-5 animate-bounce" strokeWidth={2} />
+            <CaretDoubleDown className="w-5 h-5 animate-bounce" weight="bold" />
             <span className="text-sm font-bold tracking-wide">
               اكتشف المزيد
             </span>
-            <Mouse className="w-5 h-5 opacity-80" strokeWidth={1.5} />
+            <MouseSimple className="w-5 h-5 opacity-80" weight="duotone" />
           </div>
         </div>
       </div>

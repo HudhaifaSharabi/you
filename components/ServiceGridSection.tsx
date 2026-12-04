@@ -1,7 +1,12 @@
+"use client";
+
 import React, { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { Users, Briefcase, ServerCog, SignalHigh } from "lucide-react";
+import {
+  UsersThree,
+  Briefcase,
+  HardDrives,
+  CellSignalFull,
+} from "@phosphor-icons/react";
 
 export default function ServiceGridSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -9,25 +14,25 @@ export default function ServiceGridSection() {
 
   const services = [
     {
-      icon: <Users className="w-8 h-8" />,
+      icon: <UsersThree className="w-8 h-8" weight="duotone" />,
       title: "فرق تنفيذ عن بعد",
       desc: "نوفّر لمؤسستك فرقًا تقنية وتشغيلية عن بُعد تعمل بكفاءة عالية، وتحقق نتائج احترافية دون أعباء التوظيف والإدارة المباشرة.",
       colSpan: "md:col-span-2",
     },
     {
-      icon: <Briefcase className="w-8 h-8" />,
+      icon: <Briefcase className="w-8 h-8" weight="duotone" />,
       title: "شراكات العلامة البيضاء",
       desc: "حلول تقنية وتشغيلية قابلة للتوسع تعمل باسم علامتك التجارية وتحافظ على هويتك أمام عملائك.",
       colSpan: "md:col-span-1",
     },
     {
-      icon: <ServerCog className="w-8 h-8" />,
+      icon: <HardDrives className="w-8 h-8" weight="duotone" />,
       title: "بنية تحتية تشغيلية",
       desc: "نركّز على استمرارية الأعمال ورفع كفاءة التشغيل، بدل الاكتفاء بالمزايا التقنية فقط.",
       colSpan: "md:col-span-1",
     },
     {
-      icon: <SignalHigh className="w-8 h-8" />,
+      icon: <CellSignalFull className="w-8 h-8" weight="duotone" />,
       title: "تغطية 4G+ للأعمال",
       desc: "شبكات عالية السرعة ومستقرة تساعد على ربط فروعك وفرقك في مختلف المحافظات اليمنية.",
       colSpan: "md:col-span-2",
