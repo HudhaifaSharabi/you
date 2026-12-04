@@ -65,4 +65,64 @@ body::-webkit-scrollbar {
       transparent 78%
     );
   }
+
+  .infra-arch-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .infra-card-glow {
+    background: radial-gradient(
+      360px circle at var(--card-mx, 50%) var(--card-my, 45%),
+      rgba(255, 204, 0, 0.12),
+      transparent 70%
+    );
+  }
+
+  .infra-fiber-flow {
+    animation: infraFiberFlow 2.6s linear infinite;
+  }
+
+  .infra-hub-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: infraHubPulse 2.8s ease-in-out infinite;
+  }
+
+  .infra-marquee-track {
+    animation: infraMarquee 32s linear infinite;
+  }
+
+  .infra-marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes infraFiberFlow {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+
+@keyframes infraHubPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes infraMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
